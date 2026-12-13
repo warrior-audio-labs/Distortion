@@ -1,0 +1,25 @@
+{
+  "slug": "Distortion",
+  "name": "Distortion",
+  "version": "2.0.0",
+  "license": "GPL-3.0-or-later",
+  "brand": "Warrior Audio Labs",
+  "author": "Warrior Audio Labs",
+  "authorEmail": "",
+  "authorUrl": "https://github.com/warrior-audio-labs",
+  "pluginUrl": "https://github.com/warrior-audio-labs/Distortion",
+  "manualUrl": "https://github.com/warrior-audio-labs/Distortion",
+  "sourceUrl": "https://github.com/warrior-audio-labs/Distortion",
+  "changelogUrl": "",
+  "modules": [
+    {
+      "slug": "Distortion",
+      "name": "Distortion",
+      "description": "Accessible distortion with selectable tanh, hard clip and foldback curves, tone control, asymmetry and bit crush for RackAccess.",
+      "tags": [
+        "Distortion",
+        "Utility"
+      ]
+    }
+  ]
+}
