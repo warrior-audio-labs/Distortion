@@ -1,10 +1,6 @@
 # Distortion
 
-<!-- OWNER DESCRIPTION TEXT GOES HERE: the module owner will type/paste the
-     description of what this module is. The agent replaces this comment block
-     with that verbatim text. Everything below is written by the agent. -->
-
-_Placeholder — module description to be supplied by the owner._
+This is a README for the distortion module for VCV Rack which I vibe coded. It is meant to be a companion to the Tri voice and Tri-Drums drum machine port. This README explains to you how to use the module if you are a totally blind screen reader user. Enjoy. It was fully vibe coded and I am not a software developer And I don't claim to be one.
 
 A polyphonic waveshaping distortion for VCV Rack, designed for RackAccess and
 VoiceOver: every control is a standard Rack widget with a clear spoken name, and
