@@ -32,6 +32,7 @@ static float dFold(float z) {
 struct Distortion : Module {
 	enum ParamId {
 		DRIVE_PARAM, ASYMMETRY_PARAM, TONE_PARAM, BITS_PARAM, MIX_PARAM, OUTPUT_LEVEL_PARAM,
+		BYPASS_PARAM,
 		PARAMS_LEN
 	};
 	enum InputId {
@@ -130,6 +131,7 @@ struct Distortion : Module {
 		getParamQuantity(BITS_PARAM)->snapEnabled = true;
 		configParam<MixQuantity>(MIX_PARAM, 0.f, 1.f, 1.f, "Mix");
 		configParam<OutputQuantity>(OUTPUT_LEVEL_PARAM, 0.f, 1.f, 1.f, "Output Level");
+		configSwitch(BYPASS_PARAM, 0.f, 1.f, 0.f, "Bypass", {"Off", "On"});
 
 		configInput(AUDIO_IN, "Audio Input");
 		configInput(DRIVE_CV, "Drive CV Input");
@@ -166,6 +168,16 @@ struct Distortion : Module {
 		int n = dClampi(polyCh(AUDIO_IN), 0, 16);
 		outputs[AUDIO_OUT].setChannels(n);
 		if (n <= 0) return;
+
+		bool bypass = paramVal(BYPASS_PARAM) > 0.5f;
+		if (bypass) {
+			for (int ch = 0; ch < n; ch++) {
+				float in = dSan(inputs[AUDIO_IN].getVoltage(ch));
+				toneState[ch] = in / 5.f;
+				outputs[AUDIO_OUT].setVoltage(ch, dClampf(in, -10.f, 10.f));
+			}
+			return;
+		}
 
 		float driveKnob = paramVal(DRIVE_PARAM);
 		float asymKnob = paramVal(ASYMMETRY_PARAM);
@@ -255,6 +267,7 @@ struct DistortionWidget : ModuleWidget {
 		addParam(createParamCentered<RoundBlackSnapKnob>(Vec(133.f, 92.f), module, Distortion::BITS_PARAM));
 		addParam(createParamCentered<RoundBlackKnob>(Vec(44.f, 140.f), module, Distortion::MIX_PARAM));
 		addParam(createParamCentered<RoundBlackKnob>(Vec(133.f, 140.f), module, Distortion::OUTPUT_LEVEL_PARAM));
+		addParam(createParamCentered<CKSS>(Vec(44.f, 292.f), module, Distortion::BYPASS_PARAM));
 
 		// Inputs
 		addInput(createInputCentered<PJ301MPort>(Vec(44.f, 196.f), module, Distortion::AUDIO_IN));
@@ -265,7 +278,7 @@ struct DistortionWidget : ModuleWidget {
 		addInput(createInputCentered<PJ301MPort>(Vec(133.f, 244.f), module, Distortion::BITS_CV));
 
 		// Output
-		addOutput(createOutputCentered<PJ301MPort>(Vec(89.f, 292.f), module, Distortion::AUDIO_OUT));
+		addOutput(createOutputCentered<PJ301MPort>(Vec(133.f, 292.f), module, Distortion::AUDIO_OUT));
 	}
 
 	void appendContextMenu(Menu* menu) override {
